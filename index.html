@@ -20,8 +20,8 @@
   <!-- ===== بخش بالا: شمارش معکوس + خوشامد ===== -->
   <header class="hero">
     <h1 class="site-title"><span id="ownerName"></span> 's Birthday🎂</h1>
-    <p class="subtitle" id="subtitleText">Welcome..</p>
-    
+    <p class="subtitle" id="subtitleText">Welcome</p>
+
     <div class="countdown" id="countdown">
       <div class="cd-box"><span id="cd-days">00</span><small>day</small></div>
       <div class="cd-box"><span id="cd-hours">00</span><small>hour</small></div>
@@ -29,17 +29,16 @@
       <div class="cd-box"><span id="cd-secs">00</span><small>sec</small></div>
     </div>
 
+    <!-- این خط برای پیام بعد از تولد نگه داشته شده، قبلش خالیه -->
+    <p class="hero-message" id="heroMessage"></p>
   </header>
-
-  <section class="letter-form-section" id="formSection">
-  <h2>A little space to share your thoughts for <span id="formOwnerName"></span>..</h2>
-  <p class="intro-text">
-    Hey! This is a little birthday memory book for me. Write me a letter, pick a sticker, and decide if you want it to be public or private. If it's public, everyone can read it after my birthday. If it's private, only I will see it. Thank you for being part of my story! 💝
-  </p>
 
   <!-- ===== بخش فرم نوشتن نامه ===== -->
   <section class="letter-form-section" id="formSection">
     <h2>A little space to share your thoughts for <span id="formOwnerName"></span>..</h2>
+    <p class="intro-text">
+      Hey! This is a little birthday memory book for me. Write me a letter, pick a sticker, and decide if you want it to be public or private. If it's public, everyone can read it after my birthday. If it's private, only I will see it. Thank you for being part of my story! 💝
+    </p>
     <form id="letterForm" class="letter-form">
       <input type="text" id="authorName" placeholder="Your name" required maxlength="40" />
       <textarea id="message" placeholder="Your letter..." required maxlength="1000"></textarea>
