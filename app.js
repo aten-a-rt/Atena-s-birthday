@@ -17,28 +17,28 @@ let countdownInterval = null;
 document.addEventListener('DOMContentLoaded', init);
 
 async function init() {
-  // پر کردن متن‌ها و نام
-  document.getElementById('ownerName').textContent = CONFIG.name;
-  document.getElementById('formOwnerName').textContent = CONFIG.name;
-  document.getElementById('subtitleText').textContent = CONFIG.texts.welcomeSubtitle;
+  // پر کردن متن‌ها و نام — هر بخش جداگانه محافظت شده
+  try { document.getElementById('ownerName').textContent = CONFIG.name; } catch(e) { console.warn('ownerName:', e); }
+  try { const el = document.getElementById('formOwnerName'); if (el) el.textContent = CONFIG.name; } catch(e) { console.warn('formOwnerName:', e); }
+  try { const el = document.getElementById('subtitleText'); if (el) el.textContent = CONFIG.texts.welcomeSubtitle; } catch(e) { console.warn('subtitleText:', e); }
+  // heroMessage قبل از تولد خالی می‌مونه، بعدش پیام می‌گیره
+  try { const el = document.getElementById('heroMessage'); if (el) el.textContent = ''; } catch(e) { console.warn('heroMessage:', e); }
 
-  // ساخت گرید استیکرها
-  buildStickerGrid();
+  // بقیه بخش‌ها
+  try { buildStickerGrid(); } catch(e) { console.warn('stickers:', e); }
 
   // بررسی وضعیت لاگین قبلی
-  const { data: { session } } = await db.auth.getSession();
-  if (session) {
-    isAdmin = true;
-  }
+  try {
+    const { data: { session } } = await db.auth.getSession();
+    if (session) isAdmin = true;
+  } catch(e) { console.warn('auth:', e); }
 
   // شروع شمارش معکوس
-  startCountdown();
-
+  try { startCountdown(); } catch(e) { console.warn('countdown:', e); }
   // اتصال رویدادها
-  bindEvents();
-
+  try { bindEvents(); } catch(e) { console.warn('events:', e); }
   // آماده‌سازی موزیک
-  setupMusic();
+  try { setupMusic(); } catch(e) { console.warn('music:', e); }
 }
 
 // ============================================
@@ -59,7 +59,6 @@ function startCountdown() {
     const diff = target - now;
 
     if (diff <= 0) {
-      // رسیدیم به تولد!
       if (!isBirthday) {
         isBirthday = true;
         onBirthdayReached();
@@ -73,10 +72,14 @@ function startCountdown() {
     const m = Math.floor((diff / (1000 * 60)) % 60);
     const s = Math.floor((diff / 1000) % 60);
 
-    document.getElementById('cd-days').textContent = pad(d);
-    document.getElementById('cd-hours').textContent = pad(h);
-    document.getElementById('cd-mins').textContent = pad(m);
-    document.getElementById('cd-secs').textContent = pad(s);
+    const daysEl = document.getElementById('cd-days');
+    const hoursEl = document.getElementById('cd-hours');
+    const minsEl = document.getElementById('cd-mins');
+    const secsEl = document.getElementById('cd-secs');
+    if (daysEl) daysEl.textContent = pad(d);
+    if (hoursEl) hoursEl.textContent = pad(h);
+    if (minsEl) minsEl.textContent = pad(m);
+    if (secsEl) secsEl.textContent = pad(s);
   }
 
   tick();
@@ -88,12 +91,17 @@ function pad(n) {
 }
 
 function onBirthdayReached() {
-  // مخفی کردن شمارش معکوس
-  document.getElementById('countdown').style.display = 'none';
+  const countdown = document.getElementById('countdown');
+  if (countdown) countdown.style.display = 'none';
 
-  // مخفی کردن فرم، نمایش پاکت‌ها
-  document.getElementById('formSection').style.display = 'none';
-  document.getElementById('lettersSection').style.display = 'block';
+  const heroMsg = document.getElementById('heroMessage');
+  if (heroMsg) heroMsg.textContent = CONFIG.texts.afterBirthdayMessage;
+
+  const formSection = document.getElementById('formSection');
+  if (formSection) formSection.style.display = 'none';
+
+  const lettersSection = document.getElementById('lettersSection');
+  if (lettersSection) lettersSection.style.display = 'block';
 
   loadLetters();
 }
@@ -103,12 +111,13 @@ function onBirthdayReached() {
 // ============================================
 function buildStickerGrid() {
   const grid = document.getElementById('stickerGrid');
+  if (!grid) return;
   grid.innerHTML = '';
   CONFIG.stickers.forEach((st, i) => {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'sticker-option' + (i === 0 ? ' selected' : '');
-    btn.textContent = st;
+    btn.textContent =st;
     btn.addEventListener('click', () => {
       document.querySelectorAll('.sticker-option').forEach(b => b.classList.remove('selected'));
       btn.classList.add('selected');
@@ -123,38 +132,46 @@ function buildStickerGrid() {
 // ============================================
 function bindEvents() {
   // فرم نامه
-  document.getElementById('letterForm').addEventListener('submit', submitLetter);
+  const letterForm = document.getElementById('letterForm');
+  if (letterForm) letterForm.addEventListener('submit', submitLetter);
 
   // مودال نامه
-  document.getElementById('modalClose').addEventListener('click', () => {
-    document.getElementById('letterModal').classList.remove('open');
+  const modalClose = document.getElementById('modalClose');
+  if (modalClose) modalClose.addEventListener('click', () => {
+    const m = document.getElementById('letterModal');
+    if (m) m.classList.remove('open');
   });
-  document.getElementById('letterModal').addEventListener('click', (e) => {
-    if (e.target.id === 'letterModal') {
-      document.getElementById('letterModal').classList.remove('open');
-    }
+  const letterModal = document.getElementById('letterModal');
+  if (letterModal) letterModal.addEventListener('click', (e) => {
+    if (e.target.id === 'letterModal') letterModal.classList.remove('open');
   });
 
   // مودال ادمین
-  document.getElementById('adminBtn').addEventListener('click', () => {
+  const adminBtn = document.getElementById('adminBtn');
+  if (adminBtn) adminBtn.addEventListener('click', () => {
     if (isAdmin) {
-      // اگه قبلاً لاگین کرده، خروج
       if (confirm('از حساب ادمین خارج می‌شی؟')) {
         db.auth.signOut().then(() => location.reload());
       }
     } else {
-      document.getElementById('adminModal').classList.add('open');
+      const m = document.getElementById('adminModal');
+      if (m) m.classList.add('open');
     }
   });
-  document.getElementById('adminClose').addEventListener('click', () => {
-    document.getElementById('adminModal').classList.remove('open');
+
+  const adminClose = document.getElementById('adminClose');
+  if (adminClose) adminClose.addEventListener('click', () => {
+    const m = document.getElementById('adminModal');
+    if (m) m.classList.remove('open');
   });
-  document.getElementById('adminModal').addEventListener('click', (e) => {
-    if (e.target.id === 'adminModal') {
-      document.getElementById('adminModal').classList.remove('open');
-    }
+
+  const adminModal = document.getElementById('adminModal');
+  if (adminModal) adminModal.addEventListener('click', (e) => {
+    if (e.target.id === 'adminModal') adminModal.classList.remove('open');
   });
-  document.getElementById('adminForm').addEventListener('submit', adminLogin);
+
+  const adminForm = document.getElementById('adminForm');
+  if (adminForm) adminForm.addEventListener('submit', adminLogin);
 }
 
 // ============================================
@@ -210,9 +227,9 @@ async function submitLetter(e) {
 async function loadLetters() {
   const grid = document.getElementById('envelopesGrid');
   const emptyMsg = document.getElementById('emptyMsg');
+  if (!grid) return;
   grid.innerHTML = '';
 
-  // همه نامه‌های همگانی + اگه ادمین بودیم، همه
   let query = db.from('letters').select('*').order('created_at', { ascending: true });
 
   if (!isAdmin) {
@@ -223,16 +240,18 @@ async function loadLetters() {
 
   if (error) {
     console.error(error);
-    emptyMsg.textContent = 'خطا در لود نامه‌ها';
-    emptyMsg.style.display = 'block';
+    if (emptyMsg) {
+      emptyMsg.textContent = 'خطا در لود نامه‌ها';
+      emptyMsg.style.display = 'block';
+    }
     return;
   }
 
   if (!data || data.length === 0) {
-    emptyMsg.style.display = 'block';
+    if (emptyMsg) emptyMsg.style.display = 'block';
     return;
   }
-  emptyMsg.style.display = 'none';
+  if (emptyMsg) emptyMsg.style.display = 'none';
 
   data.forEach(letter => {
     const el = document.createElement('div');
@@ -244,7 +263,6 @@ async function loadLetters() {
       <span class="env-author">${escapeHtml(letter.name)}</span>
     `;
 
-    // فقط اگه نامه همگانی بود یا ادمین بودیم، کلیک باز کنه
     if (letter.is_public || isAdmin) {
       el.addEventListener('click', () => openLetter(letter));
     }
@@ -257,12 +275,18 @@ async function loadLetters() {
 //  باز کردن مودال نامه
 // ============================================
 function openLetter(letter) {
-  document.getElementById('modalSticker').textContent = letter.sticker || '💌';
-  document.getElementById('modalAuthor').textContent = letter.name;
-  document.getElementById('modalMessage').textContent = letter.message;
-  document.getElementById('modalBadge').textContent =
-    letter.is_public ? 'نامه همگانی 🔓' : 'نامه خصوصی 🔒';
-  document.getElementById('letterModal').classList.add('open');
+  const sticker = document.getElementById('modalSticker');
+  const author = document.getElementById('modalAuthor');
+  const message = document.getElementById('modalMessage');
+  const badge = document.getElementById('modalBadge');
+
+  if (sticker) sticker.textContent = letter.sticker || '💌';
+  if (author) author.textContent = letter.name;
+  if (message) message.textContent = letter.message;
+  if (badge) badge.textContent = letter.is_public ? 'نامه همگانی 🔓' : 'نامه خصوصی 🔒';
+
+  const m = document.getElementById('letterModal');
+  if (m) m.classList.add('open');
 }
 
 // ============================================
@@ -295,11 +319,13 @@ async function adminLogin(e) {
 // ============================================
 function setupMusic() {
   if (!CONFIG.musicUrl) {
-    document.getElementById('musicBtn').style.display = 'none';
+    const btn = document.getElementById('musicBtn');
+    if (btn) btn.style.display = 'none';
     return;
   }
   const audio = document.getElementById('bgMusic');
   const btn = document.getElementById('musicBtn');
+  if (!audio || !btn) return;
   audio.src = CONFIG.musicUrl;
 
   btn.addEventListener('click', () => {
