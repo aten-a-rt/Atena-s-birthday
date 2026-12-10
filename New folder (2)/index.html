@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A letter to Atena.. 🎂</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Supabase JS -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+  <!-- دکمه موزیک (گوشه) -->
+  <button id="musicBtn" class="music-btn" title="پخش موزیک">🎵</button>
+  <audio id="bgMusic" loop></audio>
+
+  <!-- دکمه ادمین (گوشه) -->
+  <button id="adminBtn" class="admin-btn" title="ورود ادمین">🔑</button>
+
+  <!-- ===== بخش بالا: شمارش معکوس + خوشامد ===== -->
+  <header class="hero">
+    <h1 class="site-title"><span id="ownerName"></span> 's Birthday🎂</h1>
+    <p class="subtitle" id="subtitleText">متن خوشامدگویی...</p>
+
+    <div class="countdown" id="countdown">
+      <div class="cd-box"><span id="cd-days">00</span><small>day</small></div>
+      <div class="cd-box"><span id="cd-hours">00</span><small>hour</small></div>
+      <div class="cd-box"><span id="cd-mins">00</span><small>min</small></div>
+      <div class="cd-box"><span id="cd-secs">00</span><small>sec</small></div>
+    </div>
+
+    <p class="hero-message" id="heroMessage">متن خوشامدگویی...</p>
+  </header>
+
+  <!-- ===== بخش فرم نوشتن نامه ===== -->
+  <section class="letter-form-section" id="formSection">
+    <h2>A little space to share your thoughts for <span id="formOwnerName"></span>..</h2>
+    <form id="letterForm" class="letter-form">
+      <input type="text" id="authorName" placeholder="Your name" required maxlength="40" />
+      <textarea id="message" placeholder="Your letter..." required maxlength="1000"></textarea>
+
+      <label class="public-toggle">
+        <input type="checkbox" id="isPublic" />
+        <span>Make my letter public</span>
+      </label>
+
+      <div class="sticker-picker">
+        <p>Pick a sticker:</p>
+        <div class="sticker-grid" id="stickerGrid"></div>
+      </div>
+
+      <button type="submit" class="submit-btn" id="submitBtn">Send letter💝</button>
+      <p class="form-status" id="formStatus"></p>
+    </form>
+  </section>
+
+  <!-- ===== بخش پاکت‌ها (بعد از تولد) ===== -->
+  <section class="letters-section" id="lettersSection" style="display:none;">
+    <h2>Letters received💌</h2>
+    <div class="envelopes-grid" id="envelopesGrid"></div>
+    <p class="empty-msg" id="emptyMsg" style="display:none;">No letters yet...</p>
+  </section>
+
+  <!-- ===== مودال نمایش نامه ===== -->
+  <div class="modal-backdrop" id="letterModal">
+    <div class="modal">
+      <button class="modal-close" id="modalClose">✕</button>
+      <div class="modal-sticker" id="modalSticker">💌</div>
+      <h3 id="modalAuthor"></h3>
+      <p class="modal-message" id="modalMessage"></p>
+      <span class="modal-badge" id="modalBadge"></span>
+    </div>
+  </div>
+
+  <!-- ===== مودال ادمین ===== -->
+  <div class="modal-backdrop" id="adminModal">
+    <div class="modal">
+      <button class="modal-close" id="adminClose">✕</button>
+      <h3>Admin login🔐</h3>
+      <form id="adminForm" class="letter-form">
+        <input type="email" id="adminEmail" placeholder="ایمیل" required />
+        <input type="password" id="adminPass" placeholder="رمز" required />
+        <button type="submit" class="submit-btn">ورود</button>
+        <p class="form-status" id="adminStatus"></p>
+      </form>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
