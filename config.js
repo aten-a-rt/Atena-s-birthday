@@ -20,9 +20,9 @@ const CONFIG = {
   // --- متن‌ها (فعلاً placeholder) ---
   texts: {
     welcomeTitle: "متن خوشامدگویی...",
-    welcomeSubtitle: "متن خوشامدگویی...",
-    beforeBirthdayMessage: "متن خوشامدگویی...",
-    afterBirthdayMessage: "متن خوشامدگویی..."
+    welcomeSubtitle: "Welcome",
+    beforeBirthdayMessage: "Welcome",
+    afterBirthdayMessage: "I turned 17⭐"
   },
 
   // --- استیکرها ---
