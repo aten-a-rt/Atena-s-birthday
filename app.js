@@ -21,7 +21,6 @@ async function init() {
   document.getElementById('ownerName').textContent = CONFIG.name;
   document.getElementById('formOwnerName').textContent = CONFIG.name;
   document.getElementById('subtitleText').textContent = CONFIG.texts.welcomeSubtitle;
-  document.getElementById('heroMessage').textContent = CONFIG.texts.beforeBirthdayMessage;
 
   // ساخت گرید استیکرها
   buildStickerGrid();
@@ -91,7 +90,6 @@ function pad(n) {
 function onBirthdayReached() {
   // مخفی کردن شمارش معکوس
   document.getElementById('countdown').style.display = 'none';
-  document.getElementById('heroMessage').textContent = CONFIG.texts.afterBirthdayMessage;
 
   // مخفی کردن فرم، نمایش پاکت‌ها
   document.getElementById('formSection').style.display = 'none';
