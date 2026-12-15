@@ -11,7 +11,7 @@ const CONFIG = {
   birthday: {
     year: 2026,
     month: 12,   // 1 = ژانویه ... 12 = دسامبر
-    day: 15,
+    day: 16,
     hour: 0,
     minute: 0,
     second: 0
